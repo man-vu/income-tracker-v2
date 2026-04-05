@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: income-tracker
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn income_tracker.wsgi:application"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: income-tracker-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "false"
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+
+databases:
+  - name: income-tracker-db
+    plan: free
+    databaseName: income_tracker
